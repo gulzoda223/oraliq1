@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %} | Xarajatlar hisobi</title>
+  <link rel="stylesheet" href="{% static 'expenses/style.css' %}">
+</head>
+<body>
+  <header class="header">
+    <a href="{% url 'index' %}" class="logo">💰 Xarajatlar hisobi</a>
+    <nav>
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <a href="{% url 'create' %}">+ Qo'shish</a>
+      <a href="/admin/">Admin</a>
+      <button id="theme-btn" type="button" title="Tungi rejim">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% for message in messages %}
+      <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">© 2026 · Fayzullayeva Gulzoda Dilmurod qizi</footer>
+  <script src="{% static 'expenses/script.js' %}"></script>
+</body>
+</html>

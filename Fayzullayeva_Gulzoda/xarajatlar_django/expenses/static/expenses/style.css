@@ -1,0 +1,228 @@
+/* ===== Ranglar (CSS o'zgaruvchilari) ===== */
+:root { /* Butun sahifada ishlatiladigan asosiy CSS o'zgaruvchilar */
+  --primary: #16a34a; /* Asosiy yashil rang */
+  --bg: #f4f6fb; /* Sahifa fon rangi (yorug' rejim) */
+  --card: #ffffff; /* Karta, forma va bloklar fon rangi */
+  --text: #1f2937; /* Asosiy matn rangi */
+  --muted: #6b7280; /* Ikkinchi darajali (xira) matn rangi */
+}
+
+/* Tungi rejim: JavaScript <body> ga "dark" klassini qo'shadi */
+body.dark { /* Tungi rejim yoqilganda o'zgaruvchilarni yangilaydi */
+  --bg: #111827; /* To'q fon rangi */
+  --card: #1f2937; /* To'q karta rangi */
+  --text: #f3f4f6; /* Och matn rangi */
+  --muted: #9ca3af; /* Tungi rejimdagi ikkinchi darajali matn rangi */
+}
+
+* { /* Barcha elementlar uchun (kodda "-" yozilgan, aslida "*" universal selektor) */
+  box-sizing: border-box; /* Padding va border kenglik/balandlik ichida hisoblanadi */
+}
+
+body { /* Sahifaning asosiy tanasi */
+  margin: 0; /* Tashqi bo'shliqni olib tashlaydi */
+  font-family: "Segoe UI", Arial, sans-serif; /* Shrift oilasi */
+  background: var(--bg); /* Joriy fon rangi */
+  color: var(--text); /* Joriy matn rangi */
+}
+
+a { /* Barcha havolalar (linklar) */
+  color: var(--primary); /* Asosiy rangda chiqaradi */
+  text-decoration: none; /* Tag chizig'ini olib tashlaydi */
+}
+
+/* ===== Header — Flexbox ===== */
+.header { /* Yuqori navigatsiya paneli */
+  display: flex; /* Elementlarni bir qatorga moslashuvchan joylashtiradi */
+  justify-content: space-between; /* Chap va o'ng elementlarni ikki chetga suradi */
+  align-items: center; /* Vertikal markazga tekislaydi */
+  padding: 15px 30px; /* Ichki bo'shliq: yuqori/past 15px, chap/o'ng 30px */
+  background: var(--primary); /* Yashil fon */
+}
+
+.header a { /* Header ichidagi havolalar */
+  color: white; /* Oq matn */
+  margin-left: 15px; /* Chapdan 15px oraliq */
+}
+
+.logo { /* Logotip matni */
+  font-size: 22px; /* Shrift o'lchami */
+  font-weight: bold; /* Qalin matn */
+}
+
+#theme-btn { /* Tema almashtirish tugmasi */
+  background: none; /* Fonsiz */
+  border: none; /* Chegarasiz */
+  font-size: 18px; /* Ikonka/matn o'lchami */
+  cursor: pointer; /* Ustiga borganda qo'l ko'rinishi */
+}
+
+.container { /* Asosiy kontent qobig'i */
+  max-width: 1000px; /* Maksimal kenglik 1000px */
+  margin: 30px auto; /* Yuqori/past 30px, yonlardan markazga tekislash */
+  padding: 0 20px; /* Chap va o'ngdan 20px ichki bo'shliq */
+}
+
+/* ===== Statistika va xabarlar ===== */
+.stats,
+.message { /* Statistika va xabarnoma bloklari */
+  padding: 12px 16px; /* Ichki bo'shliq */
+  border-radius: 8px; /* Burchaklarni yumaloqlash */
+  margin-bottom: 20px; /* Pastdan 20px bo'shliq */
+}
+
+.stats { /* Statistika bloki */
+  background: var(--card); /* Karta fon rangi */
+  border-left: 5px solid var(--primary); /* Chap tomonda 5px yashil chiziq */
+}
+
+.message { /* Muvaffaqiyat/xabar bloki */
+  background: #dcfce7; /* Och yashil fon */
+  color: #166534; /* To'q yashil matn */
+}
+
+/* ===== Qidiruv formasi ===== */
+.filter { /* Qidiruv va filtrlash paneli */
+  display: flex; /* Elementlarni qatorga joylashtiradi */
+  gap: 10px; /* Elementlar orasidagi masofa */
+  margin-bottom: 25px; /* Pastdan 25px bo'shliq */
+}
+
+input,
+select,
+textarea { /* Forma maydonlari */
+  width: 100%; /* To'liq kenglik */
+  padding: 10px; /* Ichki bo'shliq */
+  border: 1px solid #d1d5db; /* Kulrang chegara */
+  border-radius: 8px; /* Yumaloq burchak */
+  font-size: 15px; /* Matn o'lchami */
+  background: var(--card); /* Fon rangi */
+  color: var(--text); /* Matn rangi */
+}
+
+textarea { /* Ko'p qatorli matn maydoni */
+  height: 120px; /* Qayd: balandlikni biroz o'zgartirgan */
+}
+
+/* ===== Kartalar — CSS Grid ===== */
+.grid { /* Kartalar to'ri */
+  display: grid; /* CSS Grid tartibi */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Kamida 280px ustunlar, joyga qarab avtomatik to'ldiradi */
+  gap: 20px; /* Ustun va qatorlar orasidagi masofa */
+}
+
+.card,
+.detail,
+.form { /* Karta, batafsil sahifa va forma bloklari */
+  background: var(--card); /* Fon rangi */
+  padding: 20px; /* Ichki bo'shliq */
+  border-radius: 12px; /* Burchaklar radiusi */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Yengil soya */
+}
+
+.card { /* Karta */
+  transition: transform 0.2s; /* Hover animatsiyasi davomiyligi (0.2s) */
+}
+
+.card:hover { /* Kursorni karta ustiga olib borganda */
+  transform: translateY(-4px); /* 4px yuqoriga ko'tariladi */
+}
+
+.card.active { /* Faol/ajratilgan karta */
+  border-left: 5px solid #16a34a; /* Chap tomonda 5px yashil chiziq */
+}
+
+.card p { /* Karta ichidagi paragraflar */
+  margin: 6px 0; /* Yuqori/past 6px bo'shliq */
+  color: var(--muted); /* Ikkinchi darajali matn rangi */
+}
+
+.badge { /* Teg/belgi (badge) */
+  background: var(--primary); /* Yashil fon */
+  color: white; /* Oq matn */
+  padding: 3px 10px; /* Ichki bo'shliq */
+  border-radius: 20px; /* Kapsula/dumaloq shakl */
+  font-size: 12px; /* Kichik shrift */
+}
+
+/* ===== Tugmalar ===== */
+.btn { /* Asosiy tugma */
+  display: inline-block; /* Qatorda turib kenglik/padding oladi */
+  background: var(--primary); /* Yashil fon */
+  color: white; /* Oq matn */
+  border: none; /* Chegarasiz */
+  padding: 10px 18px; /* Ichki bo'shliq */
+  border-radius: 8px; /* Yumaloq burchak */
+  font-size: 15px; /* Shrift o'lchami */
+  cursor: pointer; /* Kursor qo'l ko'rinishida */
+}
+
+.btn:hover { /* Tugma ustiga borganda */
+  opacity: 0.85; /* Biroz xiralashadi */
+}
+
+.btn-small { /* Kichik tugma */
+  padding: 6px 12px; /* Kichikroq ichki bo'shliq */
+  font-size: 13px; /* Kichikroq shrift */
+  margin-top: 10px; /* Yuqoridan bo'shliq */
+}
+
+.btn-red { /* O'chirish / ogohlantirish qizil tugmasi */
+  background: #dc2626; /* Qizil fon */
+}
+
+.btn-gray { /* Ikkinchi darajali kulrang tugma */
+  background: #6b7280; /* Kulrang fon */
+}
+
+/* ===== Batafsil sahifa va forma ===== */
+table { /* Jadval */
+  width: 100%; /* To'liq kenglik */
+  border-collapse: collapse; /* Chegaralarni birlashtiradi */
+  margin: 20px 0; /* Yuqori/past 20px bo'shliq */
+}
+
+th,
+td { /* Jadval sarlavha va kataklari */
+  text-align: left; /* Matnni chapga tekislaydi */
+  padding: 10px; /* Ichki bo'shliq */
+  border-bottom: 1px solid #e5e7eb; /* Pastki ajratuvchi chiziq */
+}
+
+.actions { /* Amallar (tugmalar) guruhi */
+  display: flex; /* Yonma-yon joylashtiradi */
+  gap: 10px; /* Tugmalar orasidagi masofa */
+}
+
+.form p { /* Forma ichidagi har bir maydon bloki */
+  display: flex; /* Flex konteyner */
+  flex-direction: column; /* Label va inputni ustma-ust qo'yadi */
+  gap: 5px; /* Ular orasidagi 5px masofa */
+}
+
+.form input[type="checkbox"] { /* Checkbox maydoni */
+  width: 20px; /* Kengligi 20px */
+  height: 20px; /* Balandligi 20px */
+  align-self: flex-start; /* 100% cho'zilmasdan chapda turadi */
+}
+
+.errorlist { /* Forma xatolari ro'yxati */
+  color: #dc2626; /* Qizil matn */
+  margin: 0; /* Tashqi bo'shliqsiz */
+  padding-left: 18px; /* Chapdan ro'yxat nuqtasi uchun joy */
+}
+
+.footer { /* Sahifa pastki qismi (footer) */
+  text-align: center; /* Markazga tekislash */
+  padding: 20px; /* Ichki bo'shliq */
+  color: var(--muted); /* Xira matn rangi */
+}
+
+/* ===== Mobil qurilmalar uchun (Media query) ===== */
+@media (max-width: 600px) { /* Ekran kengligi 600px va undan kichik bo'lganda */
+  .header,
+  .filter { /* Header va filtr paneli */
+    flex-direction: column; /* Ustma-ust (vertikal) joylashadi */
+    gap: 10px; /* Elementlar orasida 10px masofa */
+  }
+}

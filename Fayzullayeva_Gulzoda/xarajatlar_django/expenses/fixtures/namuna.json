@@ -1,0 +1,88 @@
+[
+  {
+    "model": "expenses.category",
+    "pk": 1,
+    "fields": {
+      "name": "Oziq-ovqat"
+    }
+  },
+  {
+    "model": "expenses.category",
+    "pk": 2,
+    "fields": {
+      "name": "Transport"
+    }
+  },
+  {
+    "model": "expenses.category",
+    "pk": 3,
+    "fields": {
+      "name": "Kommunal to'lovlar"
+    }
+  },
+  {
+    "model": "expenses.expense",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "title": "Bozorlik",
+      "amount": 250000,
+      "spent_on": "2026-12-10",
+      "note": "Haftalik bozorlik",
+      "is_necessary": true,
+      "created_at": "2026-12-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "expenses.expense",
+    "pk": 2,
+    "fields": {
+      "category": 2,
+      "title": "Benzin",
+      "amount": 180000,
+      "spent_on": "2026-12-11",
+      "note": "",
+      "is_necessary": true,
+      "created_at": "2026-12-02T09:00:00Z"
+    }
+  },
+  {
+    "model": "expenses.expense",
+    "pk": 3,
+    "fields": {
+      "category": 3,
+      "title": "Elektr energiyasi",
+      "amount": 95000,
+      "spent_on": "2026-12-05",
+      "note": "Noyabr oyi uchun",
+      "is_necessary": true,
+      "created_at": "2026-12-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "expenses.expense",
+    "pk": 4,
+    "fields": {
+      "category": 1,
+      "title": "Kafe",
+      "amount": 120000,
+      "spent_on": "2026-12-12",
+      "note": "Do'stlar bilan",
+      "is_necessary": false,
+      "created_at": "2026-12-04T09:00:00Z"
+    }
+  },
+  {
+    "model": "expenses.expense",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "title": "Taksi",
+      "amount": 30000,
+      "spent_on": "2026-12-13",
+      "note": "",
+      "is_necessary": false,
+      "created_at": "2026-12-05T09:00:00Z"
+    }
+  }
+]
